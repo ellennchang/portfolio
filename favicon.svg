@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3 28 28">
+  <!-- Lotus logo mark (same shapes and colours as the nav logo) -->
+  <defs>
+    <linearGradient id="p" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff3f4"/>
+      <stop offset=".5" stop-color="#fbd3de"/>
+      <stop offset="1" stop-color="#ee9bb3"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="16" cy="25.5" rx="12.5" ry="3.6" fill="#c3d9ab"/>
+  <g fill="url(#p)" stroke="rgba(205,120,145,0.6)" stroke-width="0.7" stroke-linejoin="round">
+    <path d="M16 24C10 23.5 5.2 19.5 4 15.5C9.5 15.2 13.6 18.6 16 24Z"/>
+    <path d="M16 24C22 23.5 26.8 19.5 28 15.5C22.5 15.2 18.4 18.6 16 24Z"/>
+    <path d="M16 24C11.6 20.2 9.8 14 10.8 8.6C14.8 11.6 16.8 17.6 16 24Z"/>
+    <path d="M16 24C20.4 20.2 22.2 14 21.2 8.6C17.2 11.6 15.2 17.6 16 24Z"/>
+    <path d="M16 24C13.2 19 13.2 11.6 16 6C18.8 11.6 18.8 19 16 24Z"/>
+  </g>
+</svg>

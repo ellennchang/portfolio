@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Case studies — mirrors the layout of ellenchang.com (Framer)
+   A white panel (912px wide, 40px padding) with a 832px content column.
+   Text styles per page live in each page's <style> block (.t1, .t2, …).
+   ========================================================================== */
+body.case-page { background: #fff; }
+.fx {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(100%, var(--panel, 912px));
+  margin: 0 auto;
+  padding: 70px 40px 0;
+  background: #fff;
+}
+.fx :where(h1, h2, h3, h4, h5, h6, p) { margin: 0; }
+.fx a { text-decoration: underline; text-underline-offset: 2px; }
+.fx strong { font-weight: 700; }
+.fx em { font-style: italic; }
+
+/* flow rows and multi-column rows */
+.fx-f { position: relative; }
+.fx-band { position: relative; }
+.fx-a { position: absolute; }
+.fx-box { overflow: hidden; }
+
+/* media keeps the exact proportions from the live site */
+.fx-m img, .fx-m video, .fx-m iframe { display: block; width: 100%; height: auto; max-width: none; }
+.fx-m iframe { border: 0; background: #fff; }
+
+/* bullets */
+.fx-li { display: list-item; list-style: disc outside; margin-left: 22px; }
+
+/* Photo carousel (drag, momentum, slow auto drift, gentle wave) */
+.fx-carousel { position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.fx-carousel.is-dragging { cursor: grabbing; }
+.fx-carousel img {
+  position: absolute; top: 0; left: 0;
+  width: 46.3%; height: 84%;
+  object-fit: cover; border-radius: 10px;
+  -webkit-user-drag: none; pointer-events: none;
+  will-change: transform;
+}
+
+/* Phones and narrow screens: stack everything in reading order */
+@media (max-width: 960px) {
+  .fx { padding: 96px 20px 0; }
+  .fx-f { margin-left: 0 !important; width: 100% !important; }
+  .fx-band, .fx-box { height: auto !important; }
+  .fx-band { display: flex; flex-direction: column; gap: 14px; }
+  .fx-a { position: static; width: auto !important; }
+  .fx-box { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+  .fx-m { max-width: 100%; }
+}
+
+/* single-line labels never wrap (matches Framer's fixed text boxes) */
+.fx-nw { white-space: nowrap; }
+.fx-svg > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 960px) { .fx-nw { white-space: normal; } .fx-svg { height: auto !important; max-width: 48px; } }
+
+/* ==========================================================================
+   Section nav (left side, desktop only) — built by js/case-nav.js
+   ========================================================================== */
+.case-nav {
+  position: fixed;
+  top: 150px;
+  left: calc(var(--gutter) + 2px); /* lines up with the logo in the top nav */
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  max-width: 180px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.case-nav.is-ready { opacity: 1; transform: none; }
+.case-nav.is-hidden { opacity: 0; pointer-events: none; }
+.case-nav__link {
+  color: #7d7d77;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.case-nav__link:hover { color: var(--ink); }
+.case-nav__link.is-sub { padding-left: 12px; margin-top: -3px; }
+.case-nav__link:not(.is-sub) + .case-nav__link:not(.is-sub),
+.case-nav__link.is-sub + .case-nav__link:not(.is-sub) { margin-top: 4px; }
+.case-nav__link.is-active { color: var(--ink); }
+.case-nav__link:focus-visible { outline: 2px solid #e58fb0; outline-offset: 3px; border-radius: 2px; }
+.case-nav__marker {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 4px;
+  border-radius: 1px;
+  background: #e07aa0;
+  transition: transform 0.45s var(--ease-out);
+}
+@media (max-width: 1240px) { .case-nav { display: none; } } /* no room beside the content */
+@media (prefers-reduced-motion: reduce) { .case-nav, .case-nav__marker { transition: none; } }

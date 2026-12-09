@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Fun — Ellen Chang</title>
+  <meta name="description" content="Paintings, oil pastels, 3D and photography by Ellen Chang.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css?v=20261209j">
+</head>
+<body class="canvas-page">
+  <nav class="nav mono">
+    <a href="index.html" class="nav__brand" aria-label="Ellen Chang, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="markPetal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3f4"/><stop offset=".5" stop-color="#fbd3de"/><stop offset="1" stop-color="#ee9bb3"/></linearGradient></defs><ellipse class="mark__ring" cx="16" cy="25.5" rx="12" ry="3.4"/><ellipse class="mark__pad" cx="16" cy="25.5" rx="12.5" ry="3.6"/><g class="mark__petals"><path class="mp mp--l2" d="M16 24C10 23.5 5.2 19.5 4 15.5C9.5 15.2 13.6 18.6 16 24Z"/><path class="mp mp--r2" d="M16 24C22 23.5 26.8 19.5 28 15.5C22.5 15.2 18.4 18.6 16 24Z"/><path class="mp mp--l1" d="M16 24C11.6 20.2 9.8 14 10.8 8.6C14.8 11.6 16.8 17.6 16 24Z"/><path class="mp mp--r1" d="M16 24C20.4 20.2 22.2 14 21.2 8.6C17.2 11.6 15.2 17.6 16 24Z"/><path class="mp mp--c" d="M16 24C13.2 19 13.2 11.6 16 6C18.8 11.6 18.8 19 16 24Z"/></g></svg><span>Ellen Chang</span></a>
+    <div class="nav__links">
+      <a href="index.html#work">Work</a>
+      <a href="for-fun.html" aria-current="page">For fun</a>
+      <a href="about.html">About</a>
+      <button type="button" class="nav__chat" data-copy-email="ellenn.chang1@gmail.com">Let's chat</button>
+    </div>
+  </nav>
+
+  <!-- The board repeats this one "tile" of artwork in every direction -->
+  <div class="board" id="board" aria-label="Artwork canvas. Drag or scroll to explore.">
+    <div class="board__layer" id="layer"></div>
+  </div>
+
+  <template id="tile">
+    <figure class="art" style="left:60px;  top:90px;  width:300px; --r:-2deg" data-title="Mural painting for a Taiwanese dessert shop" data-meta="Acrylic · 2022">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/5MpncnhEtiiYl7nzLFbXOCaQQ.jpg" alt="Mural painting for a Taiwanese dessert shop" draggable="false"></div>
+      <figcaption>Mural painting for a Taiwanese dessert shop<span class="mono">Acrylic · 2022</span></figcaption>
+    </figure>
+    <figure class="art" style="left:560px; top:40px;  width:230px; --r:2deg" data-title="Calla lily" data-meta="Oil pastel">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/Lgpc5YqoxbDdtrrri4jlc6CBG0.jpg" alt="Calla lily, oil pastel" draggable="false"></div>
+      <figcaption>Calla lily<span class="mono">Oil pastel</span></figcaption>
+    </figure>
+    <figure class="art" style="left:1000px; top:120px; width:250px; --r:-1.5deg" data-title="Process" data-meta="2022">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/wCVsXtSew4FLxzQlPXiF1AQHquU.jpg" alt="Work in progress" draggable="false"></div>
+      <figcaption>Process<span class="mono">2022</span></figcaption>
+    </figure>
+    <figure class="art" style="left:120px; top:560px; width:240px; --r:1.5deg" data-title="xyz" data-meta="Digital · 2023">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/LqlZbL5MP1kI0zEI0enNGOj6zr4.jpg" alt="xyz, digital artwork" draggable="false"></div>
+      <figcaption>xyz<span class="mono">Digital · 2023</span></figcaption>
+    </figure>
+    <figure class="art" style="left:520px; top:500px; width:290px; --r:-2deg" data-title="Bouquet of Sunflowers" data-meta="Inspired by Claude Monet">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/7Bt8wBxEvpnJCGnLuHd9jHiUU.jpg" alt="Bouquet of Sunflowers, inspired by Claude Monet" draggable="false"></div>
+      <figcaption>Bouquet of Sunflowers<span class="mono">Inspired by Claude Monet</span></figcaption>
+    </figure>
+    <figure class="art" style="left:980px; top:580px; width:260px; --r:2deg" data-title="Wings" data-meta="2026">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/A8p84fyW9x1AWAtPKtiADhQCq3M.png" alt="Wings" draggable="false"></div>
+      <figcaption>Wings<span class="mono">2026</span></figcaption>
+    </figure>
+    <figure class="art" style="left:40px;  top:1010px; width:300px; --r:-1deg" data-title="3D Designed Concept" data-meta="1st place UCSD design-a-thon · 2025" data-video="https://framerusercontent.com/assets/Njg2EpPOPvT7EFS7q9HTFQqo2Wc.mp4">
+      <div class="art__frame"><video src="https://framerusercontent.com/assets/Njg2EpPOPvT7EFS7q9HTFQqo2Wc.mp4" muted loop autoplay playsinline></video></div>
+      <figcaption>3D Designed Concept<span class="mono">1st place UCSD design-a-thon · 2025</span></figcaption>
+    </figure>
+    <figure class="art" style="left:560px; top:1020px; width:230px; --r:1deg" data-title="Oil pastel" data-meta="">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/V40BfsyAapPrMb3ZG9YOZqrr3QY.jpg" alt="Oil pastel drawing" draggable="false"></div>
+      <figcaption>Oil pastel</figcaption>
+    </figure>
+    <figure class="art" style="left:960px; top:1060px; width:300px; --r:-2deg" data-title="Kiyomizu-dera, Japan" data-meta="Shot on Canon PowerShot">
+      <div class="art__frame"><img src="https://framerusercontent.com/images/mQWRlbRIoc06M3xzBVi08sw8TQ.jpg" alt="Kiyomizu-dera temple, Japan" draggable="false"></div>
+      <figcaption>Kiyomizu-dera, Japan<span class="mono">Shot on Canon PowerShot</span></figcaption>
+    </figure>
+  </template>
+
+  <div class="board-hint mono" id="hint">Scroll / drag to move</div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork">
+    <div class="lightbox__inner"></div>
+  </div>
+
+  <script src="js/main.js?v=20261209j"></script>
+  <script src="js/for-fun.js?v=20261209j"></script>
+</body>
+</html>
