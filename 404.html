@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Ellen Chang</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css?v=20261214e">
+  <style>
+    .lost { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    .lost .hero { padding-top: 0; padding-bottom: 0; }
+    .lost .wash { height: 100vh; }
+    .lost__home { display: inline-block; margin-top: 28px; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color .3s; }
+    .lost__home:hover { color: var(--iris); }
+  </style>
+</head>
+<body>
+  <nav class="nav mono">
+    <a href="/" class="nav__brand" aria-label="Ellen Chang, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="markPetal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3f4"/><stop offset=".5" stop-color="#fbd3de"/><stop offset="1" stop-color="#ee9bb3"/></linearGradient></defs><ellipse class="mark__ring" cx="16" cy="25.5" rx="12" ry="3.4"/><ellipse class="mark__pad" cx="16" cy="25.5" rx="12.5" ry="3.6"/><g class="mark__petals"><path class="mp mp--l2" d="M16 24C10 23.5 5.2 19.5 4 15.5C9.5 15.2 13.6 18.6 16 24Z"/><path class="mp mp--r2" d="M16 24C22 23.5 26.8 19.5 28 15.5C22.5 15.2 18.4 18.6 16 24Z"/><path class="mp mp--l1" d="M16 24C11.6 20.2 9.8 14 10.8 8.6C14.8 11.6 16.8 17.6 16 24Z"/><path class="mp mp--r1" d="M16 24C20.4 20.2 22.2 14 21.2 8.6C17.2 11.6 15.2 17.6 16 24Z"/><path class="mp mp--c" d="M16 24C13.2 19 13.2 11.6 16 6C18.8 11.6 18.8 19 16 24Z"/></g></svg><span>Ellen Chang</span></a>
+    <div class="nav__links">
+      <a href="/#work">Work</a>
+      <a href="/for-fun.html">For fun</a>
+      <a href="/about.html" aria-current="page">About</a>
+      <button type="button" class="nav__chat" data-copy-email="ellenn.chang1@gmail.com">Let's chat</button>
+    </div>
+  </nav>
+
+  <main class="home lost" id="top">
+    <canvas class="wash" id="wash" aria-hidden="true"></canvas>
+    <header class="hero">
+      <p class="mono fade-up" style="--d:.1s;color:var(--muted);margin:0 0 14px">404</p>
+      <h1 class="hero__name" data-split>this page drifted away</h1>
+      <p class="hero__line fade-up" style="--d:.35s">Like a lily pad on the current, the page you're looking for has floated off somewhere.</p>
+      <a class="lost__home mono fade-up" style="--d:.5s" href="/">Back to the pond ↗</a>
+    </header>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="/js/main.js?v=20261214e"></script>
+  <script src="/js/top-wash.js?v=20261214e"></script>
+</body>
+</html>

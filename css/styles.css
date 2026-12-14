@@ -15,6 +15,7 @@
   --tomato: #f25545;
   --orange: #f0873b;
   --blue: #328de0;
+  --iris: #4f4a8c; /* dusky indigo: cursor + nav hover */
 
   /* Lily-pond pastels (used sparingly: hero wash, cover frames, logo) */
   --frame-sky: linear-gradient(140deg, #dbe9f3, #e9f1e4 60%, #f6e3ea);
@@ -81,7 +82,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 1px 0 var(--line);
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.nav .is-copied, .footer .is-copied { color: #3a8f5c; }
+.nav .is-copied, .nav .is-copied:hover, .footer .is-copied { color: #3a8f5c; }
 .nav__brand { display: inline-flex; align-items: center; gap: 10px; }
 
 /* Lily mark: blooms and sends out a ripple on hover */
@@ -115,19 +116,27 @@ a { color: inherit; text-decoration: none; }
 }
 .pond.is-open { clip-path: circle(150% at 46px 32px); }
 .pond[hidden] { display: none; }
+.pond { touch-action: none; }
+.pond__hint .hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .pond__hint .hint-mouse { display: none; }
+  .pond__hint .hint-touch { display: inline; }
+}
 .pond .field { position: absolute; }
 .pond__note {
   position: absolute;
   left: var(--gutter);
   bottom: clamp(32px, 8vh, 72px);
   z-index: 2;
-  max-width: 34ch;
+  max-width: 36ch;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.6s 0.5s, transform 0.8s 0.5s var(--ease-out);
 }
 .pond.is-open .pond__note { opacity: 1; transform: none; }
-.pond__note .mono { margin: 0 0 8px; color: var(--muted); }
+.pond__note .mono { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.pond__story { margin: 0 0 14px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; color: var(--ink-soft); }
+.pond__note .pond__hint { font-size: 15px; color: var(--muted); }
 .pond__hint { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.4; color: var(--ink-soft); }
 .pond__close {
   position: absolute;
@@ -150,7 +159,8 @@ a { color: inherit; text-decoration: none; }
   transition: background-color 0.3s, border-color 0.3s;
 }
 .pond__close:hover { background: #fff; border-color: #cfd8c8; }
-.nav a, .nav__chat { position: relative; }
+.nav a, .nav__chat { position: relative; transition: color 0.3s; }
+.nav__links a:hover, .nav__chat:hover { color: var(--iris); }
 .nav__links { display: flex; gap: clamp(16px, 3vw, 36px); }
 /* copy-email buttons look like plain text links */
 .nav__chat, .footer__email, .footer__icons button {
@@ -180,7 +190,7 @@ a { color: inherit; text-decoration: none; }
   width: 12px; height: 12px;
   margin: -6px 0 0 -6px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--iris);
   display: grid;
   place-items: center;
   transition: width 0.45s var(--ease-spring), height 0.45s var(--ease-spring),
@@ -197,7 +207,7 @@ a { color: inherit; text-decoration: none; }
   transition: opacity 0.25s, transform 0.45s var(--ease-spring);
   white-space: nowrap;
 }
-.cursor.is-link { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: var(--lavender); mix-blend-mode: multiply; }
+.cursor.is-link { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: rgba(79, 74, 140, 0.22); mix-blend-mode: multiply; }
 .cursor.is-view {
   width: var(--pw, 120px); height: 24px;
   margin: -12px 0 0 calc(var(--pw, 120px) / -2);
@@ -208,7 +218,11 @@ a { color: inherit; text-decoration: none; }
 .cursor.is-view .cursor__label { font-size: 12px; line-height: 12px; letter-spacing: 0.02em; color: #63635e; }
 .cursor.is-view .cursor__label { opacity: 1; transform: scale(1); }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
-@media (hover: hover) and (pointer: fine) { body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; } }
+.cursor.is-lower .cursor__label { text-transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button,
+  body.has-cursor [data-cursor], body.has-cursor [data-cursor].is-dragging { cursor: none; } /* the pill replaces the hand */
+}
 
 /* ==========================================================================
    Home — hero field + scroll-linked intro
@@ -470,7 +484,7 @@ a { color: inherit; text-decoration: none; }
 }
 .footer__grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(max-content, 1.1fr);
   gap: 32px;
   align-items: start;
 }
@@ -598,7 +612,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 440px) {
-  .nav__links a[href*="for-fun"] { display: none; }
+  /* small phones: the lotus alone, so all four links fit */
+  .nav__brand > span { display: none; }
+  .nav__links { gap: 16px; }
+  .nav__links > * { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -683,6 +700,7 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(var(--r));
   transition: transform 0.6s var(--ease-spring), z-index 0s;
   cursor: grab;
+  touch-action: none; /* let a finger drag the photo instead of scrolling */
 }
 .photo-stack figure img { width: 100%; aspect-ratio: var(--ar, 1); object-fit: cover; border-radius: 5px; pointer-events: none; }
 .photo-stack figure:hover { transform: translateY(-8px) rotate(0deg) scale(1.03); z-index: 5; }

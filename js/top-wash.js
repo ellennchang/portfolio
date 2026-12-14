@@ -369,7 +369,7 @@
     for (let tries = 0; pads.length < want && tries < 600; tries++) {
       const y = h * (full ? 0.08 + R() * 0.88 : 0.08 + R() * 0.36);
       const x = w * (full ? 0.03 + R() * 0.94 : 0.45 + R() * 0.55);
-      if (full && x < w * 0.42 && y > h * 0.6) continue; // keep the note readable
+      if (full && (x < w * 0.42 || w < 700) && y > h * (w < 700 ? 0.64 : 0.6)) continue; // keep the note readable
       if (full && x > w * 0.78 && y < h * 0.12) continue; // and the close button clear
       const rx = (24 + R() * 22) * unit * (full ? 0.75 + (y / h) * 0.55 : 0.7 + (y / h) * 0.9); // nearer = bigger
       if (pads.some((p) => Math.hypot(p.x - x, (p.y - y) * 2.2) < (p.rx + rx) * 1.25)) continue;

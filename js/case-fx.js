@@ -55,3 +55,31 @@
     requestAnimationFrame(tick);
   });
 })();
+
+/**
+ * Small screens: annotated diagrams (phone screens with arrows, highlight
+ * frames and labels placed around them) lose their meaning when stacked,
+ * so they keep the desktop layout and are scaled down to fit as one picture.
+ */
+(function () {
+  const DESIGN = 832; // desktop content column
+  const bands = [...document.querySelectorAll(".fx-band")].filter((b) =>
+    b.querySelector(".fx-box .fx-box .fx-box") ||                 // UI built from layered boxes
+    [...b.querySelectorAll(".fx-svg")].some((s) =>                // arrows between screenshots
+      [...s.parentElement.children].some((c) => c.classList.contains("fx-m"))) ||
+    [...b.querySelectorAll(".fx-box")].some((x) => !x.children.length) // outline frames
+  );
+  if (!bands.length) return;
+  bands.forEach((b) => b.classList.add("fx-fit"));
+  function fit() {
+    bands.forEach((b) => {
+      const w = b.parentElement.clientWidth -
+        parseFloat(getComputedStyle(b.parentElement).paddingLeft) -
+        parseFloat(getComputedStyle(b.parentElement).paddingRight);
+      b.style.setProperty("--s", Math.min(1, w / DESIGN).toFixed(4));
+      b.style.setProperty("--fh", b.offsetHeight);
+    });
+  }
+  fit();
+  addEventListener("resize", fit);
+})();

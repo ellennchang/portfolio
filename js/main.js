@@ -56,6 +56,7 @@ window.site = (function () {
       const link = e.target.closest("a, button");
       cursor.classList.toggle("is-view", !!view);
       cursor.classList.toggle("is-link", !view && !!link);
+      cursor.classList.toggle("is-lower", !!view && view.hasAttribute("data-cursor-lower"));
       if (view && label.textContent !== view.dataset.cursor) {
         label.textContent = view.dataset.cursor;
         cursor.style.setProperty("--pw", `${label.offsetWidth + 18}px`); // 8px padding + border each side
